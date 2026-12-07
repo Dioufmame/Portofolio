@@ -62,4 +62,4 @@ Puis, dans Jupyter : *Kernel > Restart & Run All*.
 Python · pandas · NumPy · Matplotlib · Seaborn · Jupyter Notebook
 
 ## Auteur
-**Mame Abdoulaye Diouf**, Data Analyst
+**Mame Abdoulaye Diouf**, Data Scientist
