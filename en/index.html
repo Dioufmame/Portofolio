@@ -138,6 +138,13 @@ nav ul a:hover { color: var(--ink); }
 .path b { font-family: var(--display); font-size: 1.2rem; line-height: 1.2; }
 .path .org { color: var(--lagoon); font-weight: 600; font-size: .95rem; }
 .path p { color: var(--muted); font-size: .94rem; margin-top: 4px; }
+.certif { margin-top: 44px; padding: 22px 26px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; display: grid; gap: 6px; }
+.certif .when { font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.certif b { font-family: var(--display); font-size: 1.2rem; line-height: 1.2; }
+.certif .org { color: var(--lagoon); font-weight: 600; font-size: .95rem; }
+.certif p, .certif li { color: var(--muted); font-size: .94rem; }
+.certif ul { margin: 2px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.certif a { color: var(--lagoon); font-weight: 600; }
 @media (max-width: 900px) { .path { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } }
 @media (max-width: 600px) { .path { grid-template-columns: 1fr; } }
 
@@ -1164,6 +1171,18 @@ xgb   <span class="o">&lt;-</span> <span class="f">train</span>(performant <span
         <p>A bachelor's in economic statistics, then a master's in econometrics: the statistical foundation of everything I model today.</p>
       </li>
     </ol>
+    <div class="certif" id="certification">
+      <!-- When the full certificate is completed: replace "in progress" with "earned" and adapt the sentence below. -->
+      <span class="when">2026 · in progress</span>
+      <b>Google Advanced Data Analytics Professional Certificate</b>
+      <span class="org">Google · Coursera</span>
+      <p>Professional certificate in progress. Courses completed so far:</p>
+      <ul>
+        <li>Foundations of Data Science, Nov 2026 · <a href="https://coursera.org/verify/28COGJNS4A56" target="_blank" rel="noopener">verify certificate</a></li>
+        <li>Go Beyond the Numbers: Translate Data into Insights, Dec 2026 · <a href="https://coursera.org/verify/1PFQH0RBU8OZ" target="_blank" rel="noopener">verify certificate</a></li>
+      </ul>
+      <p>Course project: <a href="https://github.com/Dioufmame/Portofolio/blob/main/projets/automatidata-nyc-taxi-eda/automatidata_eda_nyc_taxi.ipynb" target="_blank" rel="noopener">exploratory analysis of New York yellow taxi trips</a> (Python, pandas, Seaborn).</p>
+    </div>
   </div>
 </section>
 
