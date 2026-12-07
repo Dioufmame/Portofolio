@@ -138,13 +138,6 @@ nav ul a:hover { color: var(--ink); }
 .path b { font-family: var(--display); font-size: 1.2rem; line-height: 1.2; }
 .path .org { color: var(--lagoon); font-weight: 600; font-size: .95rem; }
 .path p { color: var(--muted); font-size: .94rem; margin-top: 4px; }
-.certif { margin-top: 44px; padding: 22px 26px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; display: grid; gap: 6px; }
-.certif .when { font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.certif b { font-family: var(--display); font-size: 1.2rem; line-height: 1.2; }
-.certif .org { color: var(--lagoon); font-weight: 600; font-size: .95rem; }
-.certif p, .certif li { color: var(--muted); font-size: .94rem; }
-.certif ul { margin: 2px 0 0; padding-left: 20px; display: grid; gap: 4px; }
-.certif a { color: var(--lagoon); font-weight: 600; }
 @media (max-width: 900px) { .path { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } }
 @media (max-width: 600px) { .path { grid-template-columns: 1fr; } }
 
@@ -421,6 +414,31 @@ footer .wrap { border-top: 1px solid color-mix(in srgb, var(--band-ink) 14%, tra
 .gtabs button[aria-selected="true"] small { color: color-mix(in srgb, var(--bg) 70%, transparent); }
 .gpanel { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; animation: pop .35s ease both; }
 .gpanel[hidden] { display: none; }
+/* Projets personnels et certificats */
+.perso-section { border-top: 1px solid var(--line); }
+.ptabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+.ptabs button { text-align: left; display: grid; gap: 2px; font-family: var(--display); font-weight: 600; font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; cursor: pointer; transition: border-color .2s ease, transform .15s ease; }
+.ptabs button small { font-family: var(--mono); font-weight: 400; font-size: .7rem; color: var(--muted); }
+.ptabs button:hover { transform: translateY(-2px); }
+.ptabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.ptabs button[aria-selected="true"] small { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.ppanel { animation: pop .35s ease both; }
+.ppanel[hidden] { display: none; }
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.pcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; display: grid; gap: 10px; align-content: start; }
+.pcard.wide { grid-template-columns: 1.25fr 1fr; column-gap: clamp(24px, 4vw, 48px); }
+.pcard .col { display: grid; gap: 10px; align-content: start; }
+.pcard .tag { font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pcard h3 { font-family: var(--display); font-size: 1.35rem; line-height: 1.2; margin: 0; }
+.pcard h4 { font-family: var(--display); font-size: 1rem; margin: 0; }
+.pcard .org { color: var(--lagoon); font-weight: 600; font-size: .95rem; }
+.pcard p, .pcard ul.list li { color: var(--muted); font-size: .96rem; }
+.pcard p { margin: 0; }
+.pcard ul.list { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.pcard a:not(.btn) { color: var(--lagoon); font-weight: 600; }
+.pcard .pact { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.pstatus { display: inline-flex; width: fit-content; padding: 3px 11px; border-radius: 999px; font-family: var(--mono); font-size: .72rem; font-weight: 500; background: var(--gold-soft); color: var(--gold); }
+@media (max-width: 900px) { .pgrid { grid-template-columns: 1fr; } .pcard.wide { grid-template-columns: 1fr; } }
 #p-flash { grid-template-columns: 1.75fr 1fr; }
 @media (max-width: 900px) { #p-flash { grid-template-columns: 1fr; } }
 .sheet { display: grid; gap: 18px; min-width: 0; }
@@ -542,6 +560,7 @@ table.score { width: 100%; border-collapse: collapse; font-size: .82rem; font-va
       <li><a href="#dashboards">Dashboards</a></li>
       <li><a href="#projets">Projets</a></li>
       <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#perso">Perso &amp; certificats</a></li>
       <li class="lang"><a href="en/" hreflang="en" lang="en" title="English version">EN</a></li>
       <li><a class="nav-cta" href="#contact">Travaillons ensemble →</a></li>
     </ul>
@@ -1172,20 +1191,74 @@ xgb   <span class="o">&lt;-</span> <span class="f">train</span>(performant <span
         <p>Licence d'économie statistique puis master d'économétrie : la base statistique de tout ce que je modélise aujourd'hui.</p>
       </li>
     </ol>
-    <div class="certif" id="certification">
-      <!-- Quand le certificat complet est terminé : remplacer « en cours » par « obtenu » et adapter la phrase ci-dessous. -->
-      <span class="when">2026 · en cours</span>
-      <b>Google Advanced Data Analytics Professional Certificate</b>
-      <span class="org">Google · Coursera</span>
-      <p>Certificat professionnel en cours de préparation. Cours déjà validés :</p>
-      <ul>
-        <li>Foundations of Data Science, nov. 2026 · <a href="https://coursera.org/verify/28COGJNS4A56" target="_blank" rel="noopener">vérifier le certificat</a></li>
-        <li>Go Beyond the Numbers: Translate Data into Insights, déc. 2026 · <a href="https://coursera.org/verify/1PFQH0RBU8OZ" target="_blank" rel="noopener">vérifier le certificat</a></li>
-      </ul>
-      <p>Projet du cours : <a href="https://github.com/Dioufmame/Portofolio/blob/main/projets/automatidata-nyc-taxi-eda/automatidata_eda_nyc_taxi.ipynb" target="_blank" rel="noopener">analyse exploratoire des taxis jaunes de New York</a> (Python, pandas, Seaborn).</p>
+  </div>
+</section>
+
+<section class="perso-section" id="perso">
+  <div class="wrap">
+    <div class="intro">
+      <span class="label">Projets personnels et certificats</span>
+      <h2>Ce que je construis et apprends en dehors du poste.</h2>
+      <p>Un projet reproductible, avec son code et ses données, et des certifications vérifiables en ligne.</p>
+    </div>
+
+    <div class="ptabs" role="tablist" aria-label="Choisir une catégorie">
+      <button type="button" role="tab" id="t-proj" aria-controls="p-proj" aria-selected="true">Projets personnels<small>Python · analyse de données</small></button>
+      <button type="button" role="tab" id="t-cert" aria-controls="p-cert" aria-selected="false">Certificats<small>Google · Microsoft</small></button>
+    </div>
+
+    <!-- Projets personnels -->
+    <div class="ppanel" role="tabpanel" id="p-proj" aria-labelledby="t-proj">
+      <div class="pcard wide">
+        <div class="col">
+          <span class="tag">Projet de certification, retravaillé · 2026</span>
+          <h3>Analyse exploratoire des taxis jaunes de New York</h3>
+          <p>Analyse de 22 699 courses de 2017 pour la New York City Taxi and Limousine Commission (cas fictif du certificat Google). Qualité des données, valeurs aberrantes, pourboires, saisonnalité et géographie, avec des recommandations pour le client.</p>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Jupyter</li></ul>
+          <div class="pact">
+            <a class="btn solid" href="https://github.com/Dioufmame/Portofolio/blob/main/projets/automatidata-nyc-taxi-eda/automatidata_eda_nyc_taxi.ipynb" target="_blank" rel="noopener">Voir le notebook</a>
+            <a class="btn" href="https://colab.research.google.com/github/Dioufmame/Portofolio/blob/main/projets/automatidata-nyc-taxi-eda/automatidata_eda_nyc_taxi.ipynb" target="_blank" rel="noopener">Ouvrir dans Colab</a>
+            <a class="btn" href="https://github.com/Dioufmame/Portofolio/tree/main/projets/automatidata-nyc-taxi-eda" target="_blank" rel="noopener">Code et données</a>
+          </div>
+        </div>
+        <div class="col">
+          <h4>Ce que l'analyse montre</h4>
+          <ul class="list">
+            <li>1,1 % de courses incohérentes retirées, avec un nettoyage documenté (montants négatifs, courses de 24 h dont le compteur n'a pas été arrêté…).</li>
+            <li>Course typique : 1,6 mile, 11 minutes et 11,80 $ (médianes).</li>
+            <li>Pourboires mesurables uniquement par carte : médiane de 22 % du tarif.</li>
+            <li>Pic de demande de 18 h à 20 h, creux de juillet à septembre.</li>
+            <li>Newark et JFK : les zones de dépose les plus éloignées (16 à 18 miles en moyenne).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificats -->
+    <!-- Quand un certificat est terminé : remplacer « en cours » par « obtenu » (et "in progress" par "earned" dans la version EN), et ajouter son lien de vérification. -->
+    <div class="ppanel" role="tabpanel" id="p-cert" aria-labelledby="t-cert" hidden>
+      <div class="pgrid">
+        <div class="pcard">
+          <span class="pstatus">En cours</span>
+          <h3>Google Advanced Data Analytics Professional Certificate</h3>
+          <span class="org">Google · Coursera</span>
+          <p>Certificat professionnel en cours de préparation. Cours déjà validés :</p>
+          <ul class="list">
+            <li>Foundations of Data Science, nov. 2026 · <a href="https://coursera.org/verify/28COGJNS4A56" target="_blank" rel="noopener">vérifier le certificat</a></li>
+            <li>Go Beyond the Numbers: Translate Data into Insights, déc. 2026 · <a href="https://coursera.org/verify/1PFQH0RBU8OZ" target="_blank" rel="noopener">vérifier le certificat</a></li>
+          </ul>
+        </div>
+        <div class="pcard">
+          <span class="pstatus">En cours</span>
+          <h3>Essentials with Azure Fundamentals</h3>
+          <span class="org">Microsoft · Coursera</span>
+          <p>Cours sur les fondamentaux du cloud computing et des services Microsoft Azure, en cours.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
 
 <section style="border-top:1px solid var(--line)">
   <div class="wrap">
@@ -1293,6 +1366,26 @@ xgb   <span class="o">&lt;-</span> <span class="f">train</span>(performant <span
   gtabs.forEach(t => t.addEventListener('click', () => {
     gtabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
   }));
+
+  // Onglets : projets personnels et certificats
+  document.querySelectorAll('.ptabs').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const select = t => tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    select(tabs.find(x => x.getAttribute('aria-selected') === 'true') || tabs[0]);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(n); n.focus();
+      });
+    });
+  });
 
   // Nuage de points qui se range le long d'une courbe
   const cv = document.getElementById('signal');
